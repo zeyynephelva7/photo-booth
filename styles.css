@@ -50,10 +50,20 @@ body {
   outline: none;
 }
 
+.booth-background {
+  min-height: 100vh;
+  background-color: #120806;
+  background-image: url("booth-background.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 .welcome-card {
   position: absolute;
   left: 50%;
   top: 58%;
+  z-index: 2;
   width: min(88vw, 440px);
   padding: 34px;
   transform: translate(-50%, -40%);
@@ -77,19 +87,33 @@ body {
   line-height: 1.6;
 }
 
-.close-button {
-  margin-top: 12px;
+.card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.close-button,
+.continue-button {
   padding: 11px 22px;
   border: 1px solid #d5a04a;
   border-radius: 999px;
   background: #721f18;
   color: #fff0c8;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
+.continue-button {
+  background: #9a5d16;
+}
+
 .close-button:hover,
-.close-button:focus-visible {
+.close-button:focus-visible,
+.continue-button:hover,
+.continue-button:focus-visible {
   background: #922b20;
   outline: 2px solid #f6d486;
   outline-offset: 3px;
@@ -99,6 +123,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: rgba(0, 0, 0, 0.66);
   pointer-events: none;
   opacity: 0;
@@ -110,7 +135,6 @@ body {
 }
 
 .booth.is-open .welcome-card {
-  z-index: 1;
   transform: translate(-50%, -50%);
   opacity: 1;
   visibility: visible;
