@@ -4,7 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Photo Booth</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="booth-styles.css" />
   </head>
-  <body class="booth-background"></body>
+  <body>
+    <main class="app">
+      <section class="box">
+        <header class="top">
+          <div>
+            <p>online vintage photobooth</p>
+            <h1>Photo Booth</h1>
+          </div>
+          <button id="start" class="dark-btn" type="button">
+            <span>●</span>
+            <span>Camera</span>
+          </button>
+        </header>
+
+        <div class="camera-wrap">
+          <video id="cam" autoplay playsinline muted></video>
+          <canvas id="shotCanvas" hidden></canvas>
+          <div id="camMsg" class="cam-msg">
+            <strong>Start your camera</strong>
+            <span>Take 4 photos or add your favorites from the gallery.</span>
+          </div>
+          <div id="timer" class="timer"></div>
+        </div>
+
+        <div class="actions">
+          <button id="take" class="main-btn" type="button">Take photo</button>
+          <button id="auto" class="light-btn" type="button">Take 4 photos</button>
+          <label class="light-btn upload-btn">
+            Add from gallery
+            <input id="upload" type="file" accept="image/*" multiple />
+          </label>
+          <button id="clear" class="light-btn" type="button">Clear</button>
+        </div>
+
+        <div id="thumbs" class="thumbs"></div>
+      </section>
+    </main>
+
+    <script src="booth-app.js"></script>
+  </body>
 </html>

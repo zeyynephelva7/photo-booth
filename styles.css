@@ -50,15 +50,6 @@ body {
   outline: none;
 }
 
-.booth-background {
-  min-height: 100vh;
-  background-color: #120806;
-  background-image: url("booth-background.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
 .welcome-card {
   position: absolute;
   left: 50%;
