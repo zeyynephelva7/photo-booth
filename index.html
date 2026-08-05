@@ -6,24 +6,106 @@
     <title>Photo Booth</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <main class="booth">
-      <img src="photo-booth-entry.png" alt="Vintage photo booth entrance" />
+  <body class="closed">
+    <div class="entry">
+      <img src="photo-booth-entry.png" alt="Photo Booth entry" />
+      <button id="enter" class="enter-btn" type="button" aria-label="Enter"></button>
+    </div>
 
-      <button class="enter-button" type="button" aria-label="Enter the photo booth">
-        <span>Enter the booth</span>
-      </button>
+    <main class="app">
+      <section class="box">
+        <header class="top">
+          <div>
+            <p>online vintage photobooth</p>
+            <h1>Photo Booth</h1>
+          </div>
+          <button id="start" class="dark-btn" type="button">
+            <span>●</span>
+            <span>Camera</span>
+          </button>
+        </header>
 
-      <section class="welcome-card" aria-live="polite" aria-hidden="true">
-        <h1>Are you ready?</h1>
-        <p>Get your camera ready. Next, we'll capture your first pose.</p>
-        <div class="card-actions">
-          <button class="close-button" type="button">Go back</button>
-          <a class="continue-button" href="booth.html">Continue</a>
+        <div class="camera-wrap">
+          <video id="cam" autoplay playsinline muted></video>
+          <canvas id="shotCanvas" hidden></canvas>
+          <div id="camMsg" class="cam-msg">
+            <strong>Start your camera</strong>
+            <span>Take 4 photos, then customize the frame with your own pattern.</span>
+          </div>
+          <div id="timer" class="timer"></div>
         </div>
+
+        <div class="actions">
+          <button id="take" class="main-btn" type="button">Take photo</button>
+          <button id="auto" class="light-btn" type="button">Take 4 photos</button>
+          <label class="light-btn upload-btn">
+            Add from gallery
+            <input id="upload" type="file" accept="image/*" multiple />
+          </label>
+          <button id="clear" class="light-btn" type="button">Clear</button>
+        </div>
+
+        <div id="thumbs" class="thumbs"></div>
       </section>
+
+      <aside class="side">
+        <div class="preview">
+          <canvas id="strip" width="900" height="2700"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Frame</h2>
+            <button id="download" class="save-btn" type="button">Download PNG</button>
+          </div>
+
+          <label>
+            <span>Background color</span>
+            <input id="color" type="color" value="#ffffff" />
+          </label>
+
+          <label>
+            <span>Upload pattern</span>
+            <input id="pattern" type="file" accept="image/*" />
+          </label>
+
+          <div class="two-cols">
+            <label>
+              <span>Image size</span>
+              <input id="size" type="range" min="45" max="220" value="100" />
+            </label>
+            <label>
+              <span>Pattern opacity</span>
+              <input id="opacity" type="range" min="15" max="100" value="100" />
+            </label>
+          </div>
+
+          <label>
+            <span>Caption</span>
+            <input id="caption" type="text" value="summer booth" maxlength="28" />
+          </label>
+        </div>
+
+        <div class="panel">
+          <h2>Photo</h2>
+
+          <label>
+            <span>Filter</span>
+            <select id="filter">
+              <option value="none">Normal</option>
+              <option value="bw">Black and white</option>
+              <option value="soft-bw">Soft black and white</option>
+              <option value="sepia">Sepia</option>
+              <option value="vintage">Vintage</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+              <option value="contrast">Contrast</option>
+            </select>
+          </label>
+        </div>
+      </aside>
     </main>
 
-    <script src="script.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
